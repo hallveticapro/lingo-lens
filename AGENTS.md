@@ -106,25 +106,7 @@ If Docker is unavailable, say that clearly and report the non-Docker validation 
 
 ## Validation Policy
 
-- Docs-only changes: run `git diff --check`; use targeted `rg` reference checks when deleting or renaming docs.
-- UI changes: run `pnpm lint`, `pnpm typecheck`, `pnpm build`, and use browser/Playwright smoke checks for changed screens.
-- Server or data changes: add or update focused tests, then run `pnpm test`, `pnpm lint`, `pnpm typecheck`, and `pnpm build`.
-- Prisma schema changes: create a migration, run `pnpm prisma generate`, and rehearse migration deploy against a disposable database when available.
-- Deployment changes: also run `docker compose config` and `docker compose build` when Docker is available.
-
-Before handing off significant work, the full gate is:
-
-```bash
-pnpm install
-pnpm prisma generate
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
-pnpm audit --audit-level low
-docker compose config
-docker compose build
-```
+Choose checks by changed behavior and risk. Docs-only changes need `git diff --check` and targeted `rg` reference checks. UI changes need lint, typecheck, build, and browser/Playwright checks for changed screens. Server or data changes need focused tests plus the relevant lint, typecheck, test, and build checks. Prisma changes require a migration and generated-client check; deployment changes require Compose config/build when Docker is available. Reserve install, audit, and the complete suite for release work or a change that crosses those boundaries, and report unavailable environment checks clearly.
 
 ## Current Workflow Notes
 
